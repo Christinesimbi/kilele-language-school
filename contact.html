@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Kilele Language School</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e3edfc;
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1 { color: #173b70; text-align: center; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #173b70;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .back { display: block; text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration</h1>
+        <p>Start your language learning journey with us!</p>
+
+        <form id="registrationForm">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="language">Choose a Language</label>
+            <select id="language" required>
+                <option value="">Select a course</option>
+                <option>English</option>
+                <option>French</option>
+                <option>Portuguese</option>
+            </select>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+
+        <a class="back" href="index.html">Back to Homepage</a>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Thank you! Your registration interest has been received.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
