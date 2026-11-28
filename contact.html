@@ -64,13 +64,37 @@
         <a class="back" href="index.html">Back to Homepage</a>
     </div>
 
-    <script>
-        document.getElementById("registrationForm")
-        .addEventListener("submit", function(event) {
-            event.preventDefault();
-            alert("Thank you! Your registration interest has been received.");
-            this.reset();
-        });
-    </script>
+   <script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbzaSxs79RWkhGFwAcVqXy_2CoV7DKHPNSMwFv8ytDoQvt_4cjNCHIq7zAaXyuP1iqQ3/exec";
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const form = this;
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        language: document.getElementById("language").value
+    };
+
+    fetch(scriptURL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        alert("Your registration request has been sent. Thank you!");
+        form.reset();
+    })
+    .catch(() => {
+        alert("Unable to send your registration. Please try again.");
+    });
+});
+</script>
 </body>
 </html>
